@@ -1,55 +1,59 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.0.0 (initial constitution)
+- Added sections: All principles and sections for Todo App constitution
+- Templates requiring updates: N/A (initial creation)
+- Follow-up TODOs: None
+-->
+# Todo App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (NON-NEGOTIABLE)
+All development follows the Spec-Kit Plus workflow: Write specifications → Generate implementation plan → Break plan into tasks → Implement via Qwen Code. No manual coding allowed without proper specification first. This ensures clear requirements, testable features, and maintainable code.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Console Interface
+The application exposes functionality via a command-line interface. Commands must be intuitive and well-documented. Input/output follows text-based protocol: commands and arguments via stdin/args → stdout, errors → stderr. Support both human-readable and structured formats where appropriate.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First (NON-NEGOTIABLE)
+TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced. Every feature must have corresponding tests before implementation. Unit tests for all functions, integration tests for CLI commands.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. In-Memory Storage
+All tasks stored in memory using Python data structures (lists, dicts). No external databases or file persistence. This simplifies the initial implementation while maintaining data integrity during runtime. Performance considerations for memory usage must be addressed.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Clean Code Principles
+Follow clean code principles: proper naming conventions, clear folder structure, modular functions, and well-documented code. Each function should have a single responsibility. Code must be readable and maintainable by other developers.
 
-### [PRINCIPLE_6_NAME]
+### VI. Python 3.13+ Compatibility
+All code must be compatible with Python 3.13+ and leverage modern Python features where appropriate. Use type hints for all function signatures. Follow PEP 8 style guidelines and use tools like mypy for type checking.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+Technology stack requirements:
+- UV package manager for dependency management
+- Python 3.13+ as the runtime environment
+- Qwen Code for implementation assistance
+- Spec-Kit Plus for development workflow
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Performance standards:
+- CLI commands should execute in under 100ms for typical operations
+- Memory usage should remain minimal for up to 1000 tasks
+- Application startup time should be under 1 second
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Code review requirements:
+- All PRs must include specification alignment verification
+- At least one other developer must approve changes
+- All tests must pass before merging
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Quality gates:
+- 100% test coverage for core functionality
+- Code must pass linting and type checking
+- Specifications must be updated when features change
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices. Amendments require documentation in the form of an Architectural Decision Record (ADR), approval from project maintainers, and a migration plan if applicable. All PRs/reviews must verify compliance with these principles. Complexity must be justified with clear benefits to the project.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-01 | **Last Amended**: 2025-12-28
